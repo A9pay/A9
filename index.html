@@ -747,6 +747,7 @@
             if (container) {
                 container.innerHTML = '<div id="firebase-recaptcha-widget"></div>';
             }
+            document.querySelectorAll(".grecaptcha-badge").forEach(el => el.remove());
         }
 
         function getRecaptchaVerifier() {
@@ -1280,9 +1281,7 @@
             }
         });
         window.addEventListener("error", function (e) {
-            const msg = (e && e.message) || "";
-            if (!msg || msg === "Script error." || msg.includes("Cannot read properties of null (reading 'style')")) return;
-            try { showToast("Error: " + msg, "error"); } catch (_) {}
+            try { showToast("Error: " + (e.message || "Script error"), "error"); } catch (_) {}
         });
     </script>
 </body>
